@@ -1,0 +1,143 @@
+_format_version: '3.0'
+services:
+  - name: teste-auth-post-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste-auth-post-route
+        paths:
+          - /teste/cloudgym-api/auth
+        strip_path: true
+        methods:
+          - POST
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /auth
+  - name: teste-class-post-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste-class-post-route
+        paths:
+          - /teste/cloudgym-api/v1/class
+        strip_path: true
+        methods:
+          - POST
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/class
+  - name: teste--id--get-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste--id--get-route
+        paths:
+          - ~/teste/cloudgym-api/v1/class/findbyunit/([^/]+)
+        strip_path: false
+        methods:
+          - GET
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/class/findbyunit/$(uri_captures[1])
+  - name: teste--id--put-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste--id--put-route
+        paths:
+          - ~/teste/cloudgym-api/v1/class/([^/]+)
+        strip_path: false
+        methods:
+          - PUT
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/class/$(uri_captures[1])
+  - name: teste-classattendance-post-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste-classattendance-post-route
+        paths:
+          - /teste/cloudgym-api/v1/classattendance
+        strip_path: true
+        methods:
+          - POST
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/classattendance
+  - name: teste--id--get-service-1
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste--id--get-route-1
+        paths:
+          - ~/teste/cloudgym-api/v1/classattendance/findbymember/([^/]+)
+        strip_path: false
+        methods:
+          - GET
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/classattendance/findbymember/$(uri_captures[1])
+  - name: teste--date--get-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste--date--get-route
+        paths:
+          - ~/teste/cloudgym-api/v1/classattendance/findbydate/([^/]+)/([^/]+)
+        strip_path: false
+        methods:
+          - GET
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: >-
+                  /v1/classattendance/findbydate/$(uri_captures[1])/$(uri_captures[2])
+  - name: teste--id--get-service-2
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste--id--get-route-2
+        paths:
+          - ~/teste/cloudgym-api/v1/contract/findbymember/([^/]+)
+        strip_path: false
+        methods:
+          - GET
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/contract/findbymember/$(uri_captures[1])
+  - name: teste-contract-post-service
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste-contract-post-route
+        paths:
+          - /teste/cloudgym-api/v1/contract
+        strip_path: true
+        methods:
+          - POST
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/contract
+  - name: teste--id--get-service-3
+    url: https://api.cloudgym.io
+    routes:
+      - name: teste--id--get-route-3
+        paths:
+          - ~/teste/cloudgym-api/v1/contract/([^/]+)
+        strip_path: false
+        methods:
+          - GET
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /v1/contract/$(uri_captures[1])
