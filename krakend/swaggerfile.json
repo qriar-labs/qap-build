@@ -1,0 +1,423 @@
+{
+  "info": {
+    "title": "teste",
+    "version": "0.1.9",
+    "description": "Optional multiline or single-line description in [CommonMark](http://commonmark.org/help/) or HTML."
+  },
+  "tags": [],
+  "paths": {
+    "/teste/cloudgym-api/auth": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Request new access token",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Qap-Testecloudgym-apiauth"
+              }
+            }
+          },
+          "required": true,
+          "description": "Create a new Testecloudgym-apiauth in the store"
+        }
+      }
+    },
+    "/teste/cloudgym-api/v1/class": {
+      "post": {
+        "tags": [
+          "Class"
+        ],
+        "summary": "Add new attendee class",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "parameters": [],
+        "operationId": "aclass.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassResource"
+              }
+            }
+          },
+          "required": true,
+          "description": "Class information"
+        }
+      }
+    },
+    "/teste/cloudgym-api/v1/contract": {
+      "post": {
+        "tags": [
+          "Contract"
+        ],
+        "summary": "Add new contract",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [],
+        "operationId": "contract.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractResource"
+              }
+            }
+          },
+          "required": true,
+          "description": "Contract information"
+        }
+      }
+    },
+    "/teste/cloudgym-api/v1/class/{id}": {
+      "put": {
+        "tags": [
+          "Class"
+        ],
+        "summary": "Update attendee class by ID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "description": "Ateendee class ID"
+          }
+        ],
+        "operationId": "aclass.update",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassResource"
+              }
+            }
+          },
+          "description": "Class information"
+        }
+      }
+    },
+    "/teste/cloudgym-api/v1/contract/{id}": {
+      "get": {
+        "tags": [
+          "Contract"
+        ],
+        "summary": "Find contract by ID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "description": "contract ID"
+          }
+        ],
+        "operationId": "contract.getById"
+      }
+    },
+    "/teste/cloudgym-api/v1/classattendance": {
+      "post": {
+        "tags": [
+          "ClassAttendance"
+        ],
+        "summary": "Add new attendence class",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassAttendanceResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [],
+        "operationId": "aclass.createAttendance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassAttendanceResource"
+              }
+            }
+          },
+          "required": true,
+          "description": "Classattendance information"
+        }
+      }
+    },
+    "/teste/cloudgym-api/v1/class/findbyunit/{id}": {
+      "get": {
+        "tags": [
+          "Class"
+        ],
+        "summary": "Find classes by unit ID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "description": "Unit ID"
+          }
+        ],
+        "operationId": "aclass.getById"
+      }
+    },
+    "/teste/cloudgym-api/v1/contract/findbymember/{id}": {
+      "get": {
+        "tags": [
+          "Contract"
+        ],
+        "summary": "Find all contracts",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContractCollectionResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "description": "member ID"
+          }
+        ],
+        "operationId": "contract.getByMemberId"
+      }
+    },
+    "/teste/cloudgym-api/v1/classattendance/findbymember/{id}": {
+      "get": {
+        "tags": [
+          "ClassAttendance"
+        ],
+        "summary": "Find attendence classes by member ID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassAttendenceSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "description": "classattendance ID"
+          }
+        ],
+        "operationId": "aclass.getAttendanceByMemberId"
+      }
+    },
+    "/teste/cloudgym-api/v1/classattendance/findbydate/{classid}/{date}": {
+      "get": {
+        "tags": [
+          "ClassAttendance"
+        ],
+        "summary": "Find attendence class by date",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassAttendenceSingleResource"
+                }
+              }
+            },
+            "description": "Response OK"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "classid",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "required": true,
+            "description": "classattendance ID"
+          },
+          {
+            "in": "path",
+            "name": "date",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "required": true,
+            "description": "classattendance date"
+          }
+        ],
+        "operationId": "aclass.getAttendanceAll"
+      }
+    }
+  },
+  "openapi": "3.0.0",
+  "servers": [
+    {
+      "url": "/",
+      "description": "Default server"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Qap-Testecloudgym-apiauth": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "requestBodies": {},
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

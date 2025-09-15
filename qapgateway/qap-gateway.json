@@ -1,0 +1,854 @@
+{
+  "version": 3,
+  "name": "teste",
+  "output_encoding": "no-op",
+  "timeout": "10000ms",
+  "cache_ttl": "300s",
+  "port": 8080,
+  "plugin": {
+    "pattern": ".so",
+    "folder": "/etc/krakend/plugins/"
+  },
+  "extra_config": {
+    "plugin/http-server": {
+      "name": [
+        "qap-krakend-plugin"
+      ],
+      "qap-krakend-plugin": {
+        "capture_all": true
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "/teste/cloudgym-api/auth",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization",
+        "Content-Type"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/auth",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "POST",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/auth"
+            }
+          }
+        }
+      ],
+      "input_body": "*"
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/class",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization",
+        "Content-Type"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/class",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "POST",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/class"
+            }
+          }
+        }
+      ],
+      "input_body": "*"
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/class/findbyunit/{id}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/class/findbyunit/{id}",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "GET",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/class/findbyunit/{id}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/class/{id}",
+      "method": "PUT",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization",
+        "Content-Type"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/class/{id}",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "PUT",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/class/{id}"
+            }
+          }
+        }
+      ],
+      "input_body": "*"
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/classattendance",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization",
+        "Content-Type"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/classattendance",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "POST",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/classattendance"
+            }
+          }
+        }
+      ],
+      "input_body": "*"
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/classattendance/findbymember/{id}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/classattendance/findbymember/{id}",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "GET",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/classattendance/findbymember/{id}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/classattendance/findbydate/{classid}/{date}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/classattendance/findbydate/{classid}/{date}",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "GET",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/classattendance/findbydate/{classid}/{date}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/contract/findbymember/{id}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/contract/findbymember/{id}",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "GET",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/contract/findbymember/{id}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/contract",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization",
+        "Content-Type"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/contract",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "POST",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/contract"
+            }
+          }
+        }
+      ],
+      "input_body": "*"
+    },
+    {
+      "endpoint": "/teste/cloudgym-api/v1/contract/{id}",
+      "method": "GET",
+      "output_encoding": "no-op",
+      "input_headers": [
+        "Authorization"
+      ],
+      "input_query_strings": [],
+      "extra_config": {
+        "security/cors": {
+          "allow_origins": [
+            "*"
+          ],
+          "allow_methods": [
+            "GET",
+            "HEAD",
+            "POST"
+          ],
+          "expose_headers": [
+            "Content-Length",
+            "Content-Type"
+          ],
+          "allow_headers": [
+            "Accept-Language"
+          ],
+          "max_age": "12h",
+          "allow_credentials": false
+        },
+        "proxy": {
+          "sequential": true
+        },
+        "error": {
+          "return_status_code": 400,
+          "return_body": true
+        },
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "",
+          "propagate_claims": [
+            [
+              "sub",
+              "X-User"
+            ],
+            [
+              "realm_access.roles",
+              "X-Roles"
+            ]
+          ],
+          "propagate_headers": [
+            "Authorization"
+          ]
+        },
+        "qos/ratelimit/router": {
+          "max_rate": 100,
+          "client_max_rate": 100,
+          "every": "1s",
+          "strategy": "ip",
+          "burst": 100
+        }
+      },
+      "backend": [
+        {
+          "url_pattern": "/v1/contract/{id}",
+          "encoding": "no-op",
+          "sd": "static",
+          "method": "GET",
+          "cache_ttl": "300s",
+          "host": [
+            "https://api.cloudgym.io",
+            "http://127.0.0.1:3000"
+          ],
+          "disable_host_sanitize": false,
+          "extra_config": {
+            "plugin/http-client": {
+              "name": "qap-krakend-plugin",
+              "gateway_name": "teste",
+              "endpoint": "/teste/cloudgym-api/v1/contract/{id}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
