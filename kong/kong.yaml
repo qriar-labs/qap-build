@@ -1,0 +1,16 @@
+_format_version: '3.0'
+services:
+  - name: test-abc-get-service
+    url: https:/68e80510f2707e6128c9b128.mockapi.io
+    routes:
+      - name: test-abc-get-route
+        paths:
+          - /test/abc
+        strip_path: true
+        methods:
+          - GET
+        plugins:
+          - name: request-transformer
+            config:
+              replace:
+                uri: /thiago
